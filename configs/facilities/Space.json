@@ -1,0 +1,9 @@
+{
+  "name": "Space",
+  "description": "No facility walls, so there is no beam-target backflux. wall_distance null means infinite.",
+  "units": {"facility_density": "m-3", "wall_distance": "m"},
+  "facility_density": 1e15,
+  "wall_distance": null,
+  "target_material": "Graphite",
+  "deposit_material_yield": 0.99
+}

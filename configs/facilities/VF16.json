@@ -1,0 +1,12 @@
+{
+  "name": "NEXT_LDT",
+  "description": "NASA GRC vacuum facility used for the NEXT Long Duration Test.",
+  "units": {
+    "facility_density": "m-3",
+    "wall_distance": "m"
+  },
+  "facility_density": 2e+17,
+  "wall_distance": 17.0,
+  "target_material": "Graphite",
+  "deposit_material_yield": 0.99
+}

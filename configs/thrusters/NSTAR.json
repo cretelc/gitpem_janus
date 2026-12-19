@@ -1,0 +1,49 @@
+{
+  "name": "NSTAR EMT",
+  "description": "NSTAR engineering model thruster. Throttle conditions are TH levels from the NSTAR throttle table.",
+  "units": {
+    "thruster_major_radius": "m", "grid_separation": "mm", "aperture_spacing": "mm",
+    "screen_radius": "mm", "screen_thickness": "mm", "upstream_accel_radius": "mm",
+    "downstream_accel_radius": "mm", "accel_thickness": "mm",
+    "plume_potential": "V", "plume_Te": "eV", "divergence": "deg", "discharge_Ti": "eV",
+    "beam_current": "A", "beamlet_current": "A", "beam_voltage": "V", "accel_voltage": "V",
+    "cex_collision_energy": "eV", "discharge_potential": "V", "near_plume_electron_density": "m-3",
+    "discharge_ion_density": "m-3", "discharge_neutral_density": "m-3", "discharge_Te": "eV"
+  },
+
+  "thruster_major_radius": 0.15,
+  "num_apertures": 13000,
+  "aperture_spacing": 2.24,
+  "grid_separation": 0.34,
+  "screen_material": "Molybdenum",
+  "screen_radius": 0.955,
+  "screen_thickness": 0.38,
+  "screen_ion_transparency": 0.85,
+  "accel_material": "Molybdenum",
+  "upstream_accel_radius": 0.57,
+  "downstream_accel_radius": 0.57,
+  "accel_thickness": 0.51,
+
+  "plume_potential": 15,
+  "plume_Te": 1.8,
+  "divergence": 20,
+  "discharge_Ti": 0.025,
+
+  "throttles": {
+    "TH0":  {"beam_current": 0.51, "beamlet_current": 0.0001,   "beam_voltage": 650,  "accel_voltage": -150,
+             "cex_collision_energy": 600,   "discharge_potential": 20,   "near_plume_electron_density": 2.1e17,
+             "discharge_ion_density": 1e17,   "discharge_neutral_density": 1.5e18,  "discharge_Te": 4.5, "double_single": 0.04},
+    "TH5":  {"beam_current": 0.81, "beamlet_current": 0.00017,  "beam_voltage": 1100, "accel_voltage": -150,
+             "cex_collision_energy": 937.5, "discharge_potential": 25.5, "near_plume_electron_density": 2.45e17,
+             "discharge_ion_density": 1e17,   "discharge_neutral_density": 1.5e18,  "discharge_Te": 4.5, "double_single": 0.125},
+    "TH8":  {"beam_current": 1.1,  "beamlet_current": 0.00021,  "beam_voltage": 1100, "accel_voltage": -180,
+             "cex_collision_energy": 960,   "discharge_potential": 26.5, "near_plume_electron_density": 2.8e17,
+             "discharge_ion_density": 1e17,   "discharge_neutral_density": 1.5e18,  "discharge_Te": 4.5, "double_single": 0.14},
+    "TH12": {"beam_current": 1.49, "beamlet_current": 0.000245, "beam_voltage": 1100, "accel_voltage": -180,
+             "cex_collision_energy": 960,   "discharge_potential": 26,   "near_plume_electron_density": 3.15e17,
+             "discharge_ion_density": 1e17,   "discharge_neutral_density": 1.5e18,  "discharge_Te": 4.5, "double_single": 0.175},
+    "TH15": {"beam_current": 1.76, "beamlet_current": 0.00027,  "beam_voltage": 1100, "accel_voltage": -180,
+             "cex_collision_energy": 960,   "discharge_potential": 25,   "near_plume_electron_density": 5e17,
+             "discharge_ion_density": 4.5e17, "discharge_neutral_density": 2.05e18, "discharge_Te": 5.0, "double_single": 0.131}
+  }
+}

@@ -1,0 +1,84 @@
+{
+    "name":  "nstar_default",
+    "thruster":  "NSTAR",
+    "status":  "calibrated",
+    "description":  "NSTAR default calibration transferred from gitpem_ap nstar_default for the five NSTAR throttle conditions. Throttle-specific CEX collection and focusing factors, beam-current correction, and EBS factors are installed as listed; shared model settings are retained from the prior ELT calibration where gitpem_ap nstar_default does not specify them.",
+    "source":  "gitpem_ap configs/calibration_parameters/NSTAR_EMT.json, set nstar_default",
+    "revision_history":  [
+                             {
+                                 "date":  "2026-11-10",
+                                 "change":  "Changed eta_b1 from 0.5 to 0.65 as a provisional representation of ELT accelerator-aperture chamfering.",
+                                 "previous_eta_b1":  0.5,
+                                 "new_eta_b1":  0.65
+                             },
+                             {
+                                 "date":  "2026-11-11",
+                                 "change":  "Introduced kappa_cex_np as the effective electric-field focusing weight for near-plume CEX ions. It is initialized to 1.0, preserving the prior projected-area allocation until recalibration."
+                             },
+                             {
+                                 "date":  "2026-12-18",
+                                 "change":  "Replaced ELT dissertation tuning factors with gitpem_ap NSTAR nstar_default throttle values."
+                             }
+                         ],
+    "all":  {
+                "eta_b1":  0.65,
+                "theta_compound":  0.0,
+                "w":  0.5,
+                "Rebs":  0.001,
+                "chem_Ec":  500,
+                "neutral_gas_temperature":  573.0,
+                "neutral_clausing_factor":  0.5,
+                "near_plume_length":  100.0,
+                "sputter_yield_multiplier":  1.0,
+                "alpha_chem_th":  1.0,
+                "alpha_sym_single":  1.0,
+                "alpha_asym_single":  1.0,
+                "alpha_sym_double":  1.0,
+                "alpha_asym_double":  1.0
+            },
+    "TH8":  {
+                "kappa_cex_ig":  0.9297,
+                "alpha_I_beam":  0.60572339431619282,
+                "kappa_cex_np":  0.9082,
+                "alpha_ebs_dv":  0.873,
+                "alpha_cex_ig":  0.525,
+                "alpha_cex_np":  0.0854,
+                "alpha_ebs_sp":  0.5
+            },
+    "TH12":  {
+                 "kappa_cex_ig":  0.9484,
+                 "alpha_I_beam":  0.60572339431619282,
+                 "kappa_cex_np":  0.9488,
+                 "alpha_ebs_dv":  0.83,
+                 "alpha_cex_ig":  0.5246,
+                 "alpha_cex_np":  0.074,
+                 "alpha_ebs_sp":  0.5
+             },
+    "TH5":  {
+                "kappa_cex_ig":  0.9507,
+                "alpha_I_beam":  0.60572339431619282,
+                "kappa_cex_np":  0.9605,
+                "alpha_ebs_dv":  0.717,
+                "alpha_cex_ig":  0.5489,
+                "alpha_cex_np":  0.0945,
+                "alpha_ebs_sp":  0.5
+            },
+    "TH0":  {
+                "kappa_cex_ig":  0.9388,
+                "alpha_I_beam":  0.60572339431619282,
+                "kappa_cex_np":  0.8992,
+                "alpha_ebs_dv":  0.575,
+                "alpha_cex_ig":  0.5665,
+                "alpha_cex_np":  0.0983,
+                "alpha_ebs_sp":  0.5
+            },
+    "TH15":  {
+                 "kappa_cex_ig":  0.9561,
+                 "alpha_I_beam":  0.60572339431619282,
+                 "kappa_cex_np":  0.9567,
+                 "alpha_ebs_dv":  0.712,
+                 "alpha_cex_ig":  0.5125,
+                 "alpha_cex_np":  0.054,
+                 "alpha_ebs_sp":  0.5
+             }
+}

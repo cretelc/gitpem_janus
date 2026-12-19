@@ -1,0 +1,59 @@
+{
+  "description": "NSTAR Extended Life Test throttle sequence in VF1. Calibration nstar_default.",
+  "thruster": "../thrusters/NSTAR.json",
+  "facility": "../facilities/VF1.json",
+  "calibration": "../calibrations/NSTAR_default.json",
+  "uncertainty": "../uncertainty/nstar_elt.json",
+  "run": {
+    "mode": "monte_carlo",
+    "dt_khr": 0.1,
+    "samples": 1000,
+    "seed": 42,
+    "workers": 16,
+    "outputs": [
+      "Vebs",
+      "accel_mass_loss",
+      "screen_thickness"
+    ],
+    "save_histories": false,
+    "output_dir": "results/nstar_elt"
+  },
+  "propellant": {
+    "composition": {
+      "Xe": 1.0
+    },
+    "ionization_fractions": {
+      "Xe": 0.1
+    }
+  },
+  "mission": [
+    {
+      "throttle": "TH12",
+      "duration_khr": 0.5
+    },
+    {
+      "throttle": "TH15",
+      "duration_khr": 4.2
+    },
+    {
+      "throttle": "TH8",
+      "duration_khr": 5.8
+    },
+    {
+      "throttle": "TH15",
+      "duration_khr": 5.1
+    },
+    {
+      "throttle": "TH0",
+      "duration_khr": 5.7
+    },
+    {
+      "throttle": "TH15",
+      "duration_khr": 4.4
+    },
+    {
+      "throttle": "TH5",
+      "duration_khr": 4.7
+    }
+  ]
+}

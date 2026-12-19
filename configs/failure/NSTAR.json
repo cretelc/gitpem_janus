@@ -1,0 +1,87 @@
+{
+  "schema_version": 2,
+  "description": "Mission-level failure criteria used for post-processing Monte Carlo histories. These criteria do not stop or modify a simulation.",
+  "criteria_catalog": {
+    "electron_backstreaming_voltage_magnitude": {
+      "enabled": true,
+      "source_quantity": "Vebs",
+      "metric": "absolute_value",
+      "operator": ">=",
+      "threshold": 300.0,
+      "unit": "V"
+    },
+    "accelerator_aperture_open_fraction": {
+      "enabled": true,
+      "source_quantity": "downstream_accel_radius",
+      "secondary_source_quantity": "upstream_accel_radius",
+      "metric": "minimum_fraction_of_aperture_half_spacing",
+      "reference": "maximum_accelerator_aperture_radius",
+      "operator": ">=",
+      "threshold": 1.0,
+      "unit": "fraction"
+    },
+    "accelerator_mass_loss_fraction": {
+      "enabled": true,
+      "source_quantity": "accel_mass_loss",
+      "metric": "fraction_of_initial_mass_lost",
+      "reference": "initial_accelerator_grid_mass",
+      "operator": ">=",
+      "threshold": 0.5,
+      "unit": "fraction"
+    },
+    "screen_mass_loss_fraction": {
+      "enabled": false,
+      "source_quantity": "screen_mass_loss",
+      "metric": "fraction_of_initial_mass_lost",
+      "reference": "initial_screen_grid_mass",
+      "operator": ">=",
+      "threshold": 0.5,
+      "unit": "fraction"
+    },
+    "accelerator_thickness_remaining_fraction": {
+      "enabled": false,
+      "source_quantity": "accel_thickness",
+      "metric": "fraction_of_initial_value_remaining",
+      "reference": "initial_accelerator_grid_thickness",
+      "operator": "<=",
+      "threshold": 0.5,
+      "unit": "fraction"
+    },
+    "screen_thickness_remaining_fraction": {
+      "enabled": true,
+      "source_quantity": "screen_thickness",
+      "metric": "fraction_of_initial_value_remaining",
+      "reference": "initial_screen_grid_thickness",
+      "operator": "<=",
+      "threshold": 0.2,
+      "unit": "fraction"
+    }
+  },
+  "device_criteria": [
+    "electron_backstreaming_voltage_magnitude"
+  ],
+  "profiles": {
+    "LDT": {
+      "combination": "any",
+      "probability_definition": "first_passage",
+      "criteria": [
+        "accelerator_aperture_open_fraction",
+        "accelerator_mass_loss_fraction",
+        "screen_mass_loss_fraction",
+        "accelerator_thickness_remaining_fraction",
+        "screen_thickness_remaining_fraction"
+      ]
+    },
+    "ELT": {
+      "combination": "any",
+      "probability_definition": "first_passage",
+      "criteria": [
+        "accelerator_aperture_open_fraction",
+        "accelerator_mass_loss_fraction",
+        "screen_mass_loss_fraction",
+        "accelerator_thickness_remaining_fraction",
+        "screen_thickness_remaining_fraction"
+      ]
+    }
+  }
+}

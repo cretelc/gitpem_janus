@@ -1,0 +1,37 @@
+{
+  "description": "NSTAR ELT uncertainty. Throttle-level values get an independent draw in every mission segment, centered on that segment's own nominal value.",
+  "parameters": {
+    "eta_b1": {
+      "distribution": "uniform",
+      "width_percent": 23.3333333333
+    },
+    "Rebs": {
+      "distribution": "uniform",
+      "width_percent": 50
+    },
+    "w": {
+      "distribution": "uniform",
+      "width_percent": 30
+    },
+    "cex_collision_energy": {
+      "distribution": "uniform",
+      "width_percent": 25
+    },
+    "discharge_potential": {
+      "distribution": "normal",
+      "width_percent": 3
+    },
+    "alpha_cex_ig": {
+      "distribution": "normal",
+      "width_percent": 12.2987636323
+    },
+    "alpha_I_beam": {
+      "distribution": "uniform",
+      "width_percent": 100
+    },
+    "alpha_cex_np": {
+      "distribution": "uniform",
+      "width_percent": 100
+    }
+  }
+}

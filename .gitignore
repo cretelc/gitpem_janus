@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+.venv/
+results/
+examples/results/
+
+*[Nn][Ee][Xx][Tt]*
+studies/*next*
+thrusters/*NEXT*
+uncertainty/*next*
+
+calibrations/
+# Track the canonical NSTAR calibration while keeping other calibration artifacts ignored.
+!configs/calibrations/
+configs/calibrations/*
+!configs/calibrations/NSTAR_default.json

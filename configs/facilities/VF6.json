@@ -1,0 +1,9 @@
+{
+  "name": "VF6",
+  "description": "NEXT 2000-hour wear-test facility, based on the VF6 configuration used by the registered NEXT campaign.",
+  "facility_density": 3e+16,
+  "wall_distance": 17.0,
+  "target_material": "Graphite",
+  "deposit_material_yield": 0.99,
+  "source": "configs/environments/VF6.json in gitpem_ap"
+}
