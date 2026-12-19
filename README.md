@@ -1,6 +1,6 @@
 # GIT PEM
 
-GIT PEM is a reduced-order, analytical ion optics model for gridded ion thrusters. It predicts accelerator and screen grid erosion and the electron backstreaming limit (Vebs) over a mission profile, and it propagates input uncertainty through the model with Monte Carlo or Sobol analysis. It works with a single-species propellant or a binary mixture (for example Xe/Kr or N2/O2), as long as the species properties are in the library.
+GIT PEM is a reduced-order, analytical ion optics model for gridded ion thrusters. It estimates accelerator and screen grid erosion and the electron backstreaming limit (Vebs) over a prescribed mission profile, and it propagates input uncertainty through the model with Monte Carlo or Sobol analysis. It works with a single-species propellant so long as the species properties are in the library.
 
 ## Quick start
 
@@ -219,7 +219,7 @@ The file you run. Save it in `configs/studies/` next to the other studies (copy 
 | `run.outputs` | Final-value outputs to summarize and analyze. Any column of `results.csv` works, for example `Vebs`, `accel_mass_loss` (mg), `screen_mass_loss` (mg), `accel_thickness` (mm), `screen_thickness` (mm), `downstream_accel_radius` (mm) |
 | `run.save_histories` | Monte Carlo only: also save every sample's full time history |
 | `run.output_dir` | Output folder, relative to the folder you run from |
-| `propellant.composition` | One or two species with fractions summing to 1: Xe, Kr, Ar, I, N, O, H, N2, O2, H2 |
+| `propellant.composition` | Single species, default 1: Xe, Kr, Ar, I, N, O, H, N2, O2, H2 |
 | `propellant.ionization_fractions` | One value per species |
 | `mission` | The throttle sequence in order; each segment gives a throttle name from the thruster file and a duration in khr |
 
@@ -292,7 +292,7 @@ If the same value appears in both the thruster file and the calibration file, th
 * `run.mode` is `nominal` (one run at nominal values; `single` means the same), `monte_carlo`, or `sobol`. The `--mode` option or `run_study(mode=...)` overrides it. Sobol uses `base_samples` and `second_order` in place of `samples`.
 * `workers` greater than 1 runs samples in parallel processes. Results do not depend on the number of workers.
 * `mission` is the throttle sequence in order, with each segment's duration in khr.
-* `propellant.composition` takes one or two species from the library: Xe, Kr, Ar, I, N, O, H, N2, O2, H2. Fractions must sum to 1. `compound_options` (for example `{"molybdenum": "MoO3"}`) and `volatile_options` (for example `{"O-C": "CO2"}`) switch on the compound-surface and volatile sputtering models.
+* `propellant.composition` takes one species from the library: Xe, Kr, Ar, I, N, O, H, N2, O2, H2.
 
 ### Calibration file
 
